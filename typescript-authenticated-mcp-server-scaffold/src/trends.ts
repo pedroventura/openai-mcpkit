@@ -223,6 +223,7 @@ async function loadTabularRows(filePath: string, delimiter: string) {
   const csvSource = `${headerLine ? `${headerLine}\n` : ''}${dataLines.join('\n')}`;
 
   const records = parseCsv(csvSource, {
+    bom: true,
     columns: true,
     skip_empty_lines: true,
     delimiter

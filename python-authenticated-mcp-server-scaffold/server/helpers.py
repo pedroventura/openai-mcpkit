@@ -193,7 +193,7 @@ def _load_tabular_rows(file_path: Path, delimiter: str) -> list[dict[str, Any]]:
     if not file_path.exists():
         return rows
 
-    with file_path.open(newline="", encoding="utf-8") as csvfile:
+    with file_path.open(newline="", encoding="utf-8-sig") as csvfile:
         data_lines: list[str] = []
         header_line: str | None = None
         for raw_line in csvfile:
